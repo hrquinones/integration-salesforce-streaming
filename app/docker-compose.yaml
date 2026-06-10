@@ -1,0 +1,26 @@
+version: "3.7"
+
+services:
+  redis:
+    image: redis:latest
+    volumes:
+      - ./data:/var/data
+    ports:
+      - 6379:6379
+  api:
+    image: node:14-alpine
+    env_file: .env
+    environment:
+      - AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+      - AWS_SESSION_TOKEN=$AWS_SESSION_TOKEN      
+    deploy:
+      replicas: 3
+    volumes:
+      - ./package.json:/var/api/package.json
+      - ./.env:/var/.env
+      - ./.env.example:/var/.env.example
+      - ./node_modules:/var/dist/apps/api/node_modules
+      - ./dist/apps/api/:/var/dist/apps/api
+    command:
+      - "/var/dist/apps/api/main.js"

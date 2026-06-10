@@ -1,0 +1,2 @@
+export const STORE_PROVIDER = 'PROVIDER-EVENTS-REPLAY';
+
